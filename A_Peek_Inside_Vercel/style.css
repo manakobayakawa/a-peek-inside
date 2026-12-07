@@ -1,0 +1,101 @@
+@font-face {
+  font-family: Inter;
+  src: url("fonts/inter.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+:root {
+  color-scheme: light;
+  --ink: #382037;
+  --muted: #654454;
+  --paper: #fff0d8;
+  --line: #e5c19c;
+  --aubergine: #53223e;
+  --plum: #873650;
+  --lilac: #a58de5;
+  --blush: #f36f73;
+  --sage: #7ed8a3;
+  --gold: #f7a23e;
+  --raspberry: #e9528b;
+  --accent: #873650;
+  --accent-hover: #65233b;
+  --surface: #ffdfa8;
+  --page-wash: #ffdaa4;
+  --field-color: #ffda8d;
+  --field-edge: #da9a52;
+  --accent-bright: #c25b1e;
+  --display: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --body: Inter, "DM Sans", Arial, sans-serif;
+  --page-gutter: clamp(24px, 5vw, 78px);
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { min-width: 290px; }
+body {
+  margin: 0; min-height: 100vh; min-height: 100svh;
+  font: 16px/1.55 var(--body); color: var(--ink); -webkit-font-smoothing: antialiased;
+  background-color: var(--paper);
+  background-image: radial-gradient(ellipse at 11% 100%, #ffd79e73, transparent 54%),
+    radial-gradient(ellipse at 95% 10%, #ffdfbc95, transparent 44%);
+}
+body:has(#game[data-view="field"]) {
+  background-color: #fff1dc;
+  background-image: radial-gradient(ellipse at 0% 86%, #ffdfb07a, transparent 47%),
+    radial-gradient(ellipse at 98% 38%, #f6dae963, transparent 50%);
+}
+button, input, select, textarea { font: inherit; }
+button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+button:enabled, a[href] { cursor: pointer; }
+button:disabled { cursor: default; }
+img, svg { max-width: 100%; }
+img { display: block; }
+a { color: inherit; }
+::selection { background: #f9c5d8; color: var(--ink); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.skip-link {
+  position: absolute; z-index: 40; top: 8px; left: 12px; transform: translateY(-170%);
+  padding: 9px 16px; border-radius: 7px; color: white; background: var(--aubergine);
+}
+.skip-link:focus { transform: none; }
+.site-header { border-bottom: 1px solid var(--line); background: #ffefd7; }
+.site-bar {
+  max-width: 1560px; margin: 0 auto; min-height: 69px; padding: 10px var(--page-gutter);
+  display: flex; gap: 16px; align-items: center; justify-content: space-between;
+}
+.wordmark {
+  display: inline-flex; align-items: center; gap: 7px; padding: 0; color: var(--ink);
+  border: 0; border-radius: 8px; background: transparent; white-space: nowrap;
+  font-family: var(--display); font-size: clamp(23px, 2.1vw, 30px); font-weight: 600; letter-spacing: -.055em; line-height: .95;
+}
+.brand-mark { width: 43px; height: 43px; flex: none; transition: transform 185ms ease; }
+.wordmark:enabled:hover .brand-mark { transform: rotate(-6deg) translateY(-1px); }
+.game-tools { display: flex; align-items: center; gap: 8px; }
+.tool-button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 42px; padding: 8px 13px; line-height: 1.2; color: #634453; background: transparent;
+  border: 1px solid transparent; border-radius: 99px; font-size: 14px; font-weight: 550; white-space: nowrap;
+  transition: background 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+.tool-button svg { width: 18px; height: 18px; flex: none; }
+.notes-button { border-color: #ddbd9e; background: #ffe7bc; color: #643d47; }
+.tool-button:enabled:hover, .tool-button[aria-expanded="true"] { background: #f8d8d4; color: #732f4d; border-color: #dbaca7; }
+#game { max-width: 1560px; margin-inline: auto; outline: none; }
+#game:focus { outline: none; }
+@media (max-width: 760px) {
+  :root { --page-gutter: clamp(15px, 4.4vw, 30px); }
+  .site-bar { min-height: 57px; gap: 8px; padding: 6px var(--page-gutter); }
+  .wordmark { font-size: clamp(20px, 5.8vw, 26px); gap: 4px; }
+  .brand-mark { width: 32px; height: 34px; }
+  .game-tools { gap: 2px; }
+  .tool-button { min-height: 40px; padding: 5px 9px; font-size: 13px; }
+  .tool-button svg { width: 16px; height: 16px; }
+}
+@media (max-width: 355px) {
+  .wordmark { font-size: 19px; gap: 2px; }
+  .brand-mark { width: 27px; }
+  .tool-button { padding-inline: 6px; gap: 4px; font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
